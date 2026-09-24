@@ -54,11 +54,13 @@ echo "echo Running on nodes \`cat \$PBS_NODEFILE\`" >>$SFILE
 echo "module restore" >> $SFILE
 echo "module use /soft/modulefiles" >> $SFILE
 echo "module swap PrgEnv-nvidia PrgEnv-gnu" >> $SFILE
-echo "module load cudatoolkit-standalone/12.9" >> $SFILE
-echo "module load cuda/12.9" >> $SFILE
-echo "module load gcc-native/13.2" >> $SFILE
+echo "module load cudatoolkit-standalone/13.0.1" >> $SFILE
+echo "module load cuda/13.0" >> $SFILE
+echo "module load gcc-native/14" >> $SFILE
 echo "module load craype-x86-milan craype-accel-nvidia80" >> $SFILE
 echo "module load spack-pe-base cmake" >> $SFILE
+# darshan/3.5.0 still links the pre-9.1.0 cray-mpich library name (libmpi_gnu_123.so.12)
+echo "module unload darshan" >> $SFILE
 if [ $USE_ASCENT -eq 1 ]; then
   echo "module load visualization/ascent" >> $SFILE
 fi
